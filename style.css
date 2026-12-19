@@ -803,8 +803,6 @@ header .bijou{
 }
 @media (min-width:900px) and (min-aspect-ratio:1/1){
   header{
-    background-size:150% auto;
-    background-position:54% 43%;
     padding:0 19% 54px;
   }
   header h1{margin:42px 0 27px}
