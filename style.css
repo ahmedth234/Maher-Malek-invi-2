@@ -27,16 +27,12 @@ h1 i{position:relative}
 h1 i:before,h1 i:after{content:"";position:absolute;top:50%;width:46px;height:1px;background:var(--trait);right:135%}
 h1 i:after{left:135%;right:auto}
 .infos{width:min(100%,400px);border-block:1px solid var(--trait);display:grid;gap:8px;padding:12px 0;font:clamp(.8rem,3.3vw,.93rem)/1.8 Bukra}
-.infos div:before{color:#ae8c46;content:'◷';margin-left:9px}
-.infos .date:before{content:'▦'}
-#adresse:before{content:'⌖'}
 section{padding:44px 19%;position:relative;background:repeating-linear-gradient(4deg,#8c724509 0 1px,transparent 1px 4px),radial-gradient(#fffbf3,#eee5d6);overflow:hidden}
 section:nth-of-type(odd){background-color:#e9dfce;background-image:repeating-linear-gradient(4deg,#8c724509 0 1px,transparent 1px 4px)}
 section:before{content:"";position:absolute;inset:14px;pointer-events:none;border:3px double var(--trait);border-radius:32px;mask:radial-gradient(circle at top left,black 2%,transparent 39px),radial-gradient(circle at top right,black 2%,transparent 39px),radial-gradient(circle at bottom left,black 2%,transparent 39px),radial-gradient(circle at bottom right,black 2%,transparent 39px)}
 section>*{max-width:560px;margin-inline:auto}
 h2,h3{font:normal clamp(25px,7vw,34px)/1.45 Gulzar;margin:4px auto 0}
-h2:after,.bijou:after{content:"· ◇ ·";display:block;margin:17px auto;color:#bb9652;font:13px/18px Georgia;width:160px;background:linear-gradient(90deg,var(--trait),transparent 40% 60%,var(--trait)) center/100% 1px no-repeat}
-.bijou:after{margin:5px auto 16px}
+h2:after{content:"· ◇ ·";display:block;margin:17px auto;color:#bb9652;font:13px/18px Georgia;width:160px;background:linear-gradient(90deg,var(--trait),transparent 40% 60%,var(--trait)) center/100% 1px no-repeat}
 p{margin:8px auto}
 section.velours{padding-block:56px;background:#081a35 url(velvet-section.webp) center/cover;color:#fff3de}
 .velours:before{inset:9px;border-radius:0;border:1px solid #e2c88b66;mask:none}
@@ -193,7 +189,16 @@ header .voile{inset-inline:-4%;background:linear-gradient(100deg,#fdf6ee29 6%,tr
 header a{position:absolute;left:50%;margin:0}
 header small{color:#bc9e61;font:clamp(.78rem,3.1vw,.92rem)/1.9 Thmanyah}
 header h1{font:700 clamp(32px,10.2vw,64px)/1.22 Display;margin:46px 0 24px}
-header i{font:700 .34em/30px Display}
+header i{
+  display:grid;
+  place-items:center;
+  width:clamp(32px,4.8svh,40px);
+  aspect-ratio:1;
+  font:700 .34em/1 Display;
+  font-style:normal;
+  border-color:#c5a057;
+  box-shadow:0 0 0 3px #c9a24b24;
+}
 section{isolation:isolate}
 #famille{padding-block:33px}
 section.voeux{padding-block:60.5px}
@@ -221,7 +226,6 @@ h3{font:clamp(25px,7vw,33px)/1.5 Gulzar}
 .reduit .lx-tap-line{stroke-dashoffset:0}
 .reduit .lx-tap-fill{opacity:1}
 
-.infos .date{direction:ltr;display:flex;flex-direction:row-reverse;justify-content:center}
 @media (prefers-reduced-motion:no-preference){
   html:not(.reduit) #intro:not(.playing)::after{
     content:"";
@@ -773,3 +777,36 @@ section.final{
 #fleurs:focus-visible{outline:2px solid #e2c88b;outline-offset:3px}
 .petales{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:70}
 .petales span{position:absolute}
+
+header .bijou{
+  flex:none;
+  margin:1px auto 18px;
+  color:#b68e3d;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:.8;
+}
+.bijou circle{fill:currentColor;stroke:none}
+.bijou .filets{opacity:.42}
+.infos{border-color:#c9a24b50;color:#12213e}
+.infos div{display:flex;align-items:center;justify-content:center;gap:8px}
+.infos svg{
+  flex:none;
+  color:#a5822f;
+  width:15px;
+  height:15px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.15;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  header{
+    background-size:150% auto;
+    background-position:54% 43%;
+    padding:0 19% 54px;
+  }
+  header h1{margin:42px 0 27px}
+  header .bijou{margin-bottom:18px}
+}
