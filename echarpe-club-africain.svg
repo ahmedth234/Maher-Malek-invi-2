@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 510" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <style>
+      @media (prefers-reduced-motion:no-preference) {
+        #reflet { animation: satin 8s ease-in-out infinite; }
+        @keyframes satin {
+          0%,15% { transform: translateX(-280px) skewX(-18deg); }
+          45%,100% { transform: translateX(580px) skewX(-18deg); }
+        }
+      }
+    </style>
+    <linearGradient id="soie">
+      <stop stop-color="#fff9e5" stop-opacity="0"/><stop offset=".5" stop-color="#fffdf4" stop-opacity=".43"/>
+      <stop offset="1" stop-color="#fff9e5" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      @media (prefers-reduced-motion:no-preference) {
+        #reflet { animation: satin 8s ease-in-out infinite; }
+        @keyframes satin {
+          0%,15% { transform: translateX(-280px) skewX(-18deg); }
+          45%,100% { transform: translateX(580px) skewX(-18deg); }
+        }
+      }
+    </style>
+    <linearGradient id="soie">
+      <stop stop-color="#fff9e5" stop-opacity="0"/><stop offset=".5" stop-color="#fffdf4" stop-opacity=".43"/>
+      <stop offset="1" stop-color="#fff9e5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rouge" x2=".85" y2=".35">
+      <stop stop-color="#7b0c20"/><stop offset=".25" stop-color="#d82939"/>
+      <stop offset=".5" stop-color="#ea3a44"/><stop offset=".8" stop-color="#c11730"/><stop offset="1" stop-color="#900b20"/>
+    </linearGradient>
+    <linearGradient id="blanc" x2=".92" y2=".3">
+      <stop stop-color="#d4bca5"/><stop offset=".3" stop-color="#fffaf0"/>
+      <stop offset=".65" stop-color="#fff"/><stop offset="1" stop-color="#e4cdb8"/>
+    </linearGradient>
+    <linearGradient id="or" x2=".35" y2="1">
+      <stop stop-color="#bc8849"/><stop offset=".24" stop-color="#ffebba"/>
+      <stop offset=".54" stop-color="#ce9351"/><stop offset=".8" stop-color="#fff0b9"/><stop offset="1" stop-color="#c99956"/>
+    </linearGradient>
+    <linearGradient id="ombre" x2="0" y2="1">
+      <stop stop-color="#320619" stop-opacity=".83"/><stop offset="1" stop-color="#380618" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="maille" width="9" height="12" patternUnits="userSpaceOnUse">
+      <path d="m1 1 3.5 5L8 1m-7 6 3.5 5L8 7" stroke="#fff4de" stroke-opacity=".2" stroke-width="1.6"/>
+    </pattern>
+    <path id="dos" d="M74 121C53 44 119 13 190 13c79 0 140 40 119 109l-53 28c-8-66-122-66-132 0Z"/>
+    <path id="droite" d="M169 237c44 38 45 95 51 165 19 14 101 2 121-21-10-85-38-146-72-187Z"/>
+    <path id="gauche" d="M122 225C60 293 92 321 36 414c6 20 100 39 131 34 36-60-2-137 47-195Z"/>
+    <path id="boucle" d="M116 30C52 65 62 151 217 181l-88 62C28 182 39 79 116 30Z"/>
+    <path id="noeud" d="M259 26c61 36 28 98-68 148-70 36-111 63-85 94 31 39 161-12 205-74 41-59 8-141-52-168Z"/>
+    <clipPath id="rayures"><use href="#noeud"/></clipPath>
+    <clipPath id="tissu">
+      <use href="#dos"/><use href="#gauche"/><use href="#droite"/><use href="#boucle"/><use href="#noeud"/>
+    </clipPath>
+    <clipPath id="tissu">
+      <use href="#dos"/><use href="#gauche"/><use href="#droite"/><use href="#boucle"/><use href="#noeud"/>
+    </clipPath>
+    <g id="franges" stroke="url(#or)" stroke-width="5">
+      <path d="M4 0Q-4 23 0 43M19 0Q9 24 16 47M34 0Q27 24 32 45M49 0Q44 25 50 48M64 0Q60 29 65 47M79 0Q76 30 82 47M94 0Q91 26 98 46M109 0Q108 28 115 44M124 0Q125 25 131 41"/>
+    </g>
+  </defs>
+  <g stroke="url(#or)" stroke-width="4" fill="url(#rouge)">
+    <use href="#dos"/>
+    <path d="M141 20Q187 6 239 21l-24 84q-26-8-51 0Z" fill="url(#blanc)" stroke="none"/>
+    <use href="#dos" fill="url(#ombre)" opacity=".65"/>
+    <use href="#dos" fill="url(#maille)"/>
+    <use href="#franges" transform="translate(218 405) rotate(-11) scale(.95)"/>
+    <use href="#droite"/>
+    <path d="M213 324q63-6 111-43 8 28 14 68-32 26-119 31Z" fill="url(#blanc)" stroke="none"/>
+    <use href="#droite" fill="url(#maille)"/>
+    <path d="M236 250q25 54 28 107m9-133q17 24 33 96" stroke="#500c17" opacity=".28" fill="none" stroke-width="7"/>
+    <use href="#droite" fill="url(#ombre)"/>
+    <use href="#franges" transform="translate(37 414) rotate(13) scale(1.04)"/>
+    <use href="#gauche"/>
+    <path d="M73 319c40 17 70 16 111 28l-5 67Q101 406 50 389q16-33 23-70Z" fill="url(#blanc)" stroke="none"/>
+    <use href="#gauche" fill="url(#maille)"/>
+    <path d="M124 267q-15 88-42 127m78-113q-19 44-20 97" stroke="#520920" opacity=".25" fill="none" stroke-width="7"/>
+    <use href="#gauche" fill="url(#ombre)"/>
+    <use href="#boucle"/>
+    <path d="M57 148q2-30 34-50 7 28 50 55-14 31-48 58-25-25-36-63Z" fill="url(#blanc)" stroke="none"/>
+    <use href="#boucle" fill="url(#maille)"/>
+    <use href="#noeud"/>
+    <g clip-path="url(#rayures)">
+      <path d="M172 177c38 19 32 62 65 85l67-49c-34-27-23-60-60-80ZM276 51l35 86 25-10-27-87Z" fill="url(#blanc)" stroke="none"/>
+      <path d="M97 275c17-61 145-78 184-143M148 293c15-40 94-43 148-102" fill="none" stroke="#500619" opacity=".24" stroke-width="8"/>
+      <path d="M112 246c45-71 172-65 186-182" fill="none" stroke="#fff8ea" opacity=".38" stroke-width="5"/>
+    </g>
+    <use href="#noeud" fill="url(#maille)"/>
+  </g>
+  <g clip-path="url(#tissu)">
+    <rect id="reflet" width="135" height="510" fill="url(#soie)" transform="translate(-280 0)"/>
+  </g>
+  <g clip-path="url(#tissu)">
+    <rect id="reflet" width="135" height="510" fill="url(#soie)" transform="translate(-280 0)"/>
+  </g>
+</svg>
