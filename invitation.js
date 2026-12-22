@@ -7,9 +7,9 @@ function ajouter(parent, tag, texte = "") {
   return element;
 }
 for (const el of document.querySelectorAll("[data-t]")) el.textContent = c[el.dataset.t];
-const couple = [c.prenom1,c.et,c.prenom2].join(" ");
-document.title = c.titre + " — " + couple;
-for (const el of document.querySelectorAll(".couple")) el.textContent = couple;
+const prenom = c.prenom1;
+document.title = c.titre + " — " + prenom;
+for (const el of document.querySelectorAll(".couple")) el.textContent = prenom;
 
 const video = get("video");
 const intro = get("#intro");
@@ -17,10 +17,6 @@ const motion = get("#motion");
 let reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const page = get("main");
 const mainAnimee = get(".lx-tap");
-const noms = get(".noms .couple");
-noms.replaceChildren(c.prenom1);
-ajouter(noms,"span",c.et);
-noms.append(c.prenom2);
 let transition = false;
 let secours;
 history.scrollRestoration = "manual";
@@ -44,13 +40,15 @@ function afficherCarte() {
 function mouvement() {
   document.documentElement.classList.toggle("reduit", reduit);
   mainAnimee.dataset.still = String(reduit);
-  motion.textContent = reduit ? c.reduit : c.mouvement;
-  motion.setAttribute("aria-pressed",String(reduit));
+  if (motion) {
+    motion.textContent = reduit ? c.reduit : c.mouvement;
+    motion.setAttribute("aria-pressed",String(reduit));
+  }
   if (reduit && intro.classList.contains("playing")) afficherCarte();
   if (!page.hidden) actualiserDefilement();
 }
 mouvement();
-motion.onclick = () => {
+if (motion) motion.onclick = () => {
   reduit = !reduit;
   mouvement();
 };
@@ -62,6 +60,10 @@ get("#passer").onclick = afficherCarte;
 get("#ouvrir").onclick = () => {
   if (transition || intro.classList.contains("playing")) return;
   musique.play().catch(() => {});
+  // Sur mobile, Safari/Chrome peut conserver la dernière image vidéo :
+  // repartir explicitement du début évite le flash de l'image finale.
+  video.pause();
+  try { video.currentTime = 0; } catch (_) {}
   intro.classList.add("playing");
   if (reduit) return afficherCarte();
   get("#passer").hidden = false;
@@ -71,7 +73,8 @@ get("#ouvrir").onclick = () => {
 };
 
 const debut = new Date(c.date);
-const date = c.date.slice(0,10).split("-").reverse().join(" . ");
+// Affichage arabe : année ثم الشهر ثم اليوم (de droite à gauche)
+const date = c.date.slice(0,10).split("-").join(" . ");
 for (const el of document.querySelectorAll(".date")) {
   el.dir = "ltr";
   el.textContent = date;
@@ -137,7 +140,8 @@ const suite = get(".lx-gal-more");
 const total = c.photos.length;
 let positionPhoto = 0;
 let debutGeste = null;
-get("#galerie").hidden = !total;
+// Galerie désactivée pour cette version : elle reste masquée même si des photos sont configurées.
+get("#galerie").hidden = true;
 barre.hidden = total < 2;
 
 function afficherPhoto(index) {
@@ -310,7 +314,7 @@ musique.onplaying = () => audio.setAttribute("aria-pressed","true");
 musique.onpause = () => audio.setAttribute("aria-pressed","false");
 get("#mini-plan").href = get("#plan").href;
 get("#mini-plan").setAttribute("aria-label",c.plan);
-get(".final .hashtag").textContent = "#" + c.prenom1 + "_" + c.et + c.prenom2;
+get(".final .hashtag").textContent = "#" + prenom;
 const jourLocal = new Date(c.date.slice(0,10)+"T12:00:00");
 get("#jour").textContent = jourLocal.toLocaleDateString("ar-EG",{weekday:"long"});
 get("#numero").textContent = jourLocal.getDate();

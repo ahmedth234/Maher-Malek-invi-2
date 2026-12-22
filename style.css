@@ -818,3 +818,5 @@ header .halo-prenoms{
 @media(prefers-reduced-motion:reduce){
   header .halo-prenoms{animation:none;opacity:.7}
 }
+/* Les sections désactivées restent réellement masquées, même si une règle de mise en page les cible. */
+[hidden]{display:none!important}

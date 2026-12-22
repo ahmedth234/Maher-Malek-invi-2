@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Maher &amp; Malek se marient !</title>
-<meta name="description" content="Nous avons le plaisir de vous inviter à notre mariage le 27 mars 2027.">
+<title>Le mariage de Maher</title>
+<meta name="description" content="Nous avons le plaisir de vous inviter à le mariage de Maher le 25 mars 2027.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Maher &amp; Malek se marient !">
-<meta property="og:description" content="Découvrez notre invitation au mariage du 27 mars 2027.">
+<meta property="og:title" content="Le mariage de Maher">
+<meta property="og:description" content="Découvrez le faire-part du mariage de Maher, le 25 mars 2027.">
 <meta property="og:url" content="https://ahmedth234.github.io/Maher-Malek-invi-2/">
-<meta property="og:image" content="https://ahmedth234.github.io/Maher-Malek-invi-2/apercu-mariage.jpg">
+<meta property="og:image" content="https://ahmedth234.github.io/Maher-Malek-invi-2/apercu-mariage.jpg?v=maher25">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Invitation au mariage de Maher et Malek, le 27 mars 2027, sur fond bleu nuit et or.">
+<meta property="og:image:alt" content="Invitation au mariage de Maher, le 25 mars 2027, sur fond bleu nuit et or.">
 <link rel="stylesheet" href="style.css?v=halo14">
-<script defer src="contenu.js?v=cloture10"></script>
-<script defer src="invitation.js?v=cloture11"></script>
+<script defer src="contenu.js?v=maher25"></script>
+<script defer src="invitation.js?v=maher25"></script>
 </head>
 <body>
 <div id="intro">
@@ -32,14 +32,13 @@
       <path class="lx-tap-line" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" pathLength="1" d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></span><b><span aria-hidden="true">⟐</span><span data-t="ouvrir"></span></b></button>
   <button id="passer" hidden data-t="passer"></button>
 </div>
-<button id="motion" data-t="mouvement"></button>
 <main hidden>
   <button id="audio" aria-pressed="false">♫</button>
   <div id="poussiere" aria-hidden="true"></div>
   <header>
     <div class="fond"></div><div class="lumiere"></div><div class="voile"></div><div class="halo-prenoms" aria-hidden="true"></div>
     <small data-t="bienvenue"></small>
-    <h1><span data-t="prenom1"></span><i data-t="et"></i><span data-t="prenom2"></span></h1>
+    <h1><span data-t="prenom1"></span></h1>
     <svg class="bijou" viewBox="0 0 162 16" width="162" height="16" aria-hidden="true">
       <path class="filets" d="M0 8H57 M105 8H162"/>
       <path d="M81 2.4c2.6 2 3.9 3.7 3.9 5.2a3.9 3.9 0 0 1-7.8 0c0-1.5 1.3-3.2 3.9-5.2z"/>
@@ -53,8 +52,8 @@
     <a href="#famille" data-t="defiler"></a>
   </header>
   <section id="famille"><h2 data-t="famille"></h2><p data-t="texte"></p></section>
-  <section class="velours decompte"><small data-t="approche"></small><h2 data-t="decompte"></h2><div id="compteur" class="papier"></div></section>
   <section><h2 data-t="programme"></h2><div id="horaires"></div></section>
+  <section class="velours decompte"><small data-t="approche"></small><h2 data-t="decompte"></h2><div id="compteur" class="papier"></div></section>
   <section id="lieu" class="lieu" aria-labelledby="titre-lieu">
     <small data-t="details"></small>
     <h2 id="titre-lieu" data-t="adresse"></h2>
@@ -111,7 +110,8 @@
       <b data-t="ouvrirPlan"></b>
     </a>
   </section>
-  <section id="galerie" class="velours galerie">
+  <!-- Sections masquées temporairement : galerie jusqu'aux vœux. -->
+  <section id="galerie" class="velours galerie" hidden>
     <svg class="icone-photos" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M4.6 8.4h11.2v11.2H4.6z M8.2 4.6h11.2v11.2 M8 15.4l2.4-2.8 2 2.2 1.6-1.8 2 2.4 M7.6 11.2a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8z"/>
     </svg>
@@ -124,7 +124,7 @@
     <div id="photos" class="lx-gal-grid"></div>
     <button hidden class="lx-gal-more"></button>
   </section>
-  <section id="touches" class="conseils">
+  <section id="touches" class="conseils" hidden>
     <h2 data-t="style"></h2>
     <svg class="filet" width="160" height="16" viewBox="0 0 160 16" aria-hidden="true">
       <path d="M0 8H63 M97 8H160" stroke="currentColor" opacity=".32"/>
@@ -139,7 +139,7 @@
       <p data-t="couleur"></p>
     </div>
   </section>
-  <section class="conseils remarques">
+  <section class="conseils remarques" hidden>
     <h2 data-t="notes"></h2>
     <svg class="filet" width="160" height="16" viewBox="0 0 160 16" aria-hidden="true">
       <path d="M0 8H63 M97 8H160" stroke="currentColor" opacity=".32"/>
@@ -153,7 +153,7 @@
       </svg>
     </div>
   </section>
-  <section id="calendrier">
+  <section id="calendrier" hidden>
     <h2 data-t="calendrier"></h2>
     <svg class="separateur" width="160" height="16" viewBox="0 0 160 16" aria-hidden="true">
       <path d="M0 8H63 M97 8H160" stroke="currentColor" opacity=".32"/>
@@ -196,7 +196,7 @@
       </div>
     </div>
   </section>
-  <section id="presence" class="velours" aria-labelledby="titre-presence">
+  <section id="presence" class="velours" aria-labelledby="titre-presence" hidden>
     <small data-t="presence"></small>
     <h2 id="titre-presence" data-t="confirmer"></h2>
     <div class="filet-presence" aria-hidden="true">
@@ -216,7 +216,7 @@
       <small id="demo" role="status" hidden data-t="local"></small>
     </div>
   </section>
-  <section class="voeux"><h2 data-t="voeux"></h2><p data-t="message"></p>
+  <section class="voeux" hidden><h2 data-t="voeux"></h2><p data-t="message"></p>
     <div class="papier"><small data-t="exemple"></small><form><label><span data-t="de"></span><input required maxlength="80"></label><textarea required maxlength="500"></textarea><div id="suggestions"></div><button data-t="envoyer"></button></form>
     <small hidden id="notice" data-t="local"></small><div data-t="mots"></div><div id="livre"></div></div>
   </section>
