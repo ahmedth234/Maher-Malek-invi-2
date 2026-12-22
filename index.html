@@ -15,14 +15,19 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Invitation au mariage de Maher, le 25 mars 2027, sur fond bleu nuit et or.">
-<link rel="stylesheet" href="style.css?v=ouverture27">
-<link rel="preload" href="smp-hero.webp" as="image">
+<link rel="stylesheet" href="style.css?v=ouverture28">
+<link rel="preload" href="smp-cover.webp" as="image" fetchpriority="high">
 <script defer src="contenu.js?v=maher25"></script>
-<script defer src="invitation.js?v=ouverture27"></script>
+<script defer src="invitation.js?v=ouverture28"></script>
 </head>
 <body>
 <div id="intro">
-  <video playsinline muted preload="auto" src="smp-opening.mp4" poster="smp-cover.webp"></video>
+  <div class="scene-enveloppe" aria-hidden="true">
+    <video playsinline muted preload="auto" poster="smp-cover.webp">
+      <source media="(max-width: 900px), (pointer: coarse)" src="ouverture-mobile.mp4" type="video/mp4">
+      <source src="smp-opening.mp4" type="video/mp4">
+    </video>
+  </div>
   <div class="noms"><small data-t="titre"></small><div class="couple"></div></div>
   <button id="ouvrir"><span class="lx-tap" aria-hidden="true"><span class="lx-tap-glow"></span><span class="lx-tap-spark">✦</span><span class="lx-tap-spark lx-tap-spark--b">✦</span>
     <svg class="lx-tap-hand" viewBox="0 0 24 24" width="77" height="77" fill="none"><path class="lx-tap-fill" d="M8 2a2 2 0 0 0-2 2v10L4.24 12.24a2 2 0 0 0-2.83 2.82l3.6 3.6C6.5 20.14 8.2 21 11 21h3a8 8 0 0 0 8-8v-3a2 2 0 1 0-4 0V10a2 2 0 0 0-4 0V9a2 2 0 0 0-4 0V4a2 2 0 0 0-2-2z"/>

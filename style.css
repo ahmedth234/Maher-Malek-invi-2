@@ -150,6 +150,11 @@ html.reduit{scroll-behavior:auto}
 #intro,header{width:100%;height:100svh;overflow:hidden}
 header{background:#e3d9dd url(smp-hero.webp) 50% 44%/cover}
 #intro{position:fixed;top:0;left:0;z-index:4;background:#091328 url(smp-cover.webp) 50% 44%/cover;transition:opacity 460ms linear}
+.scene-enveloppe{position:absolute;inset:0;pointer-events:none;background:inherit;transform-origin:50% 54%}
+@media (prefers-reduced-motion:no-preference){
+  #intro.playing .scene-enveloppe{animation:approcher-enveloppe 1.2s cubic-bezier(.18,.72,.34,1) both}
+}
+@keyframes approcher-enveloppe{from{transform:scale(1)}to{transform:scale(1.045)}}
 #intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 44%;opacity:0;pointer-events:none}
 #intro.video-prete video{opacity:1}
 #intro.fondu{opacity:0}

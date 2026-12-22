@@ -60,12 +60,14 @@ video.onended = afficherCarte;
 get("#passer").onclick = afficherCarte;
 get("#ouvrir").onclick = () => {
   if (transition || intro.classList.contains("playing")) return;
-  musique.play().catch(() => {});
   intro.classList.add("playing");
+  musique.play().catch(() => {});
   if (reduit) return afficherCarte();
   get("#passer").hidden = false;
   secours = setTimeout(afficherCarte,14000);
+  if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) return afficherCarte();
   video.onerror = afficherCarte;
+  video.lastElementChild.addEventListener("error", afficherCarte, {once:true});
   // Garder l'enveloppe fermée même si le lecteur retire son poster au clic.
   // timeupdate couvre aussi les lecteurs sans callback de rendu vidéo.
   video.requestVideoFrameCallback?.(montrerAnimation);
