@@ -26,11 +26,12 @@ function afficherCarte() {
   transition = true;
   clearTimeout(secours);
   video.pause();
-  intro.classList.add("derniere-image");
+  // Fondu immédiat de la vidéo : ne jamais afficher son image de couverture
+  // pendant le passage vers le contenu.
+  intro.classList.add("derniere-image", "fondu");
   setTimeout(() => {
     page.hidden = false;
     window.scrollTo({top:0,behavior:"instant"});
-    intro.classList.add("fondu");
     intro.inert = true;
     actualiserDefilement();
     setTimeout(() => intro.hidden = true, reduit ? 420 : 610);
@@ -54,7 +55,7 @@ if (motion) motion.onclick = () => {
 };
 video.onended = afficherCarte;
 video.ontimeupdate = () => {
-  if (video.duration && video.currentTime >= video.duration - .88) afficherCarte();
+  if (video.duration && video.currentTime >= video.duration - .12) afficherCarte();
 };
 get("#passer").onclick = afficherCarte;
 get("#ouvrir").onclick = () => {
