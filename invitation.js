@@ -26,17 +26,13 @@ function afficherCarte() {
   transition = true;
   clearTimeout(secours);
   video.pause();
-  // Fondu immédiat de la vidéo : ne jamais afficher son image de couverture
-  // pendant le passage vers le contenu.
-  intro.classList.add("derniere-image", "fondu");
-  setTimeout(() => {
-    page.hidden = false;
-    window.scrollTo({top:0,behavior:"instant"});
-    intro.inert = true;
-    actualiserDefilement();
-    setTimeout(() => intro.hidden = true, reduit ? 420 : 610);
-    setTimeout(() => get("header").classList.add("ouvert"),1000);
-  },90);
+  page.hidden = false;
+  window.scrollTo({top:0,behavior:"instant"});
+  intro.inert = true;
+  actualiserDefilement();
+  intro.classList.add("fondu");
+  setTimeout(() => intro.hidden = true, reduit ? 420 : 610);
+  setTimeout(() => get("header").classList.add("ouvert"),1000);
 }
 function mouvement() {
   document.documentElement.classList.toggle("reduit", reduit);
@@ -53,23 +49,27 @@ if (motion) motion.onclick = () => {
   reduit = !reduit;
   mouvement();
 };
+function montrerAnimation() {
+  if (!transition) intro.classList.add("video-prete");
+  video.removeEventListener("timeupdate", verifierLecture);
+}
+function verifierLecture() {
+  if (video.currentTime > 0 && video.readyState >= 2) montrerAnimation();
+}
 video.onended = afficherCarte;
-video.ontimeupdate = () => {
-  if (video.duration && video.currentTime >= video.duration - .12) afficherCarte();
-};
 get("#passer").onclick = afficherCarte;
 get("#ouvrir").onclick = () => {
   if (transition || intro.classList.contains("playing")) return;
   musique.play().catch(() => {});
-  // Sur mobile, Safari/Chrome peut conserver la dernière image vidéo :
-  // repartir explicitement du début évite le flash de l'image finale.
-  video.pause();
-  try { video.currentTime = 0; } catch (_) {}
   intro.classList.add("playing");
   if (reduit) return afficherCarte();
   get("#passer").hidden = false;
   secours = setTimeout(afficherCarte,14000);
   video.onerror = afficherCarte;
+  // Garder l'enveloppe fermée même si le lecteur retire son poster au clic.
+  // timeupdate couvre aussi les lecteurs sans callback de rendu vidéo.
+  video.requestVideoFrameCallback?.(montrerAnimation);
+  video.addEventListener("timeupdate", verifierLecture);
   video.play().catch(afficherCarte);
 };
 

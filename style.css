@@ -147,13 +147,13 @@ html.reduit{scroll-behavior:auto}
 }
 
 @font-face{font-family:Display;src:url(thmanyah-display.woff2);font-weight:700}
-#intro,header{width:100%;height:100svh;overflow:hidden;background:#e3d9dd url(smp-hero.webp) 50% 44%/cover}
-#intro{position:fixed;top:0;left:0;z-index:4;transition:opacity 460ms linear}
-#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 44%}
-#intro:not(.playing) video{visibility:hidden}
-#intro:before{position:absolute;content:"";inset:0;background:url(smp-cover.webp) 50% 44%/cover;transition:opacity .26s linear}
-#intro.playing:before,#intro.derniere-image video,#intro.fondu{opacity:0}
-#intro.playing .noms,#intro.playing #ouvrir,#intro.derniere-image #passer{display:none}
+#intro,header{width:100%;height:100svh;overflow:hidden}
+header{background:#e3d9dd url(smp-hero.webp) 50% 44%/cover}
+#intro{position:fixed;top:0;left:0;z-index:4;background:#091328 url(smp-cover.webp) 50% 44%/cover;transition:opacity 460ms linear}
+#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 44%;opacity:0;pointer-events:none}
+#intro.video-prete video{opacity:1}
+#intro.fondu{opacity:0}
+#intro.playing .noms,#intro.playing #ouvrir,#intro.fondu #passer{display:none}
 .reduit #intro{transition-duration:320ms}
 .noms{position:absolute;inset-inline:19%;top:14%;color:#f6f0e7;font:clamp(21px,6.4vw,31px)/1.4 Gulzar;text-shadow:0 2px 16px #060a16b8,0 0 2px #060a168c}
 .noms small{display:block;font:11px/17px Bukra;color:#e2c88b;margin-bottom:10px}
