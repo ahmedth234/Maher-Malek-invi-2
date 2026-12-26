@@ -264,7 +264,7 @@ get("form").onsubmit = event => {
 };
 const boutonFleurs = get("#fleurs");
 let dernierBouquet = -Infinity;
-boutonFleurs.onclick = () => {
+if (boutonFleurs) boutonFleurs.onclick = () => {
   const maintenant = performance.now();
   if (maintenant - dernierBouquet < 900) return;
   dernierBouquet = maintenant;
